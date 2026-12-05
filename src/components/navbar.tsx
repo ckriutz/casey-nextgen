@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { FileText, Mail, Menu, X } from "lucide-react"
+import { Mail, Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { siteConfig } from "@/config/site"
 import { cn } from "@/lib/utils"
@@ -81,10 +81,6 @@ export function Navbar() {
 
         {/* Desktop actions */}
         <div className="hidden items-center gap-2 md:flex">
-          <Button variant="ghost" size="sm" className="gap-2 text-muted-foreground">
-            <FileText className="size-4" />
-            Resume
-          </Button>
           <Button size="sm" className="gap-2" asChild>
             <a href="#contact">
               <Mail className="size-4" />
@@ -128,10 +124,6 @@ export function Navbar() {
               </a>
             ))}
             <div className="mt-2 flex flex-col gap-2">
-              <Button variant="outline" size="sm" className="justify-start gap-2">
-                <FileText className="size-4" />
-                Resume
-              </Button>
               <Button size="sm" className="justify-start gap-2" asChild>
                 <a href="#contact" onClick={() => setOpen(false)}>
                   <Mail className="size-4" />

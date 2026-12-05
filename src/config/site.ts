@@ -29,11 +29,6 @@ export const siteConfig = {
     },
     resources: [
       {
-        label: "Resume",
-        href: "#home",
-        external: false,
-      },
-      {
         label: "GitHub",
         href: "https://github.com/ckriutz",
         external: true,

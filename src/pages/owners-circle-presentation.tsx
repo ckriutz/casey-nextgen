@@ -9,6 +9,7 @@ import {
   Check,
   ChevronDown,
   ChevronUp,
+  Code2,
   Compass,
   Copy,
   Cpu,
@@ -16,8 +17,8 @@ import {
   Eye,
   EyeOff,
   ImageIcon,
-  Layers,
   Menu,
+  Monitor,
   Presentation,
   QrCode,
   ScrollText,
@@ -25,9 +26,12 @@ import {
   Sparkles,
   Wrench,
   X,
+  ZoomIn,
 } from "lucide-react"
+import { XIcon } from "@/components/icons"
 import {
   excitesList,
+  featuredXPosts,
   landscapeCategories,
   mindsetStages,
   mythsAndRealities,
@@ -37,7 +41,9 @@ import {
   smallBusinessUseCases,
   wonderPillars,
   worriesList,
+  type FeaturedXPost,
   type LandscapeCategory,
+  type LandscapeScreenshot,
   type PresentationLink,
 } from "@/data/owners-circle-presentation"
 import { cn } from "@/lib/utils"
@@ -69,6 +75,130 @@ function PresenterNotesBox({
         ))}
       </ul>
     </aside>
+  )
+}
+
+function XPostCard({
+  post,
+  tone = "light",
+}: {
+  post: FeaturedXPost
+  tone?: "light" | "dark"
+}) {
+  const isDark = tone === "dark"
+
+  return (
+    <figure
+      className={cn(
+        "mt-8 overflow-hidden rounded-3xl border shadow-sm transition-shadow hover:shadow-md",
+        isDark
+          ? "border-[#88C9F2]/30 bg-white/8 text-[#FAF8F5] backdrop-blur-xs"
+          : "border-[#2D77A6]/25 bg-white text-[#401F02]"
+      )}
+    >
+      <div
+        className={cn(
+          "h-1.5 w-full",
+          isDark
+            ? "bg-gradient-to-r from-[#88C9F2] via-[#55A603] to-[#BF7449]"
+            : "bg-gradient-to-r from-[#2D77A6] via-[#88C9F2] to-[#55A603]"
+        )}
+      />
+      <div className="p-6 sm:p-7">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <span
+              className={cn(
+                "flex size-11 items-center justify-center rounded-full text-sm font-extrabold",
+                isDark
+                  ? "bg-[#2D77A6] text-white"
+                  : "bg-[#401F02] text-[#FAF8F5]"
+              )}
+            >
+              {post.initials}
+            </span>
+            <div>
+              <p
+                className={cn(
+                  "text-base font-bold leading-tight",
+                  isDark ? "text-white" : "text-[#401F02]"
+                )}
+              >
+                {post.authorName}
+              </p>
+              <p
+                className={cn(
+                  "text-xs font-medium",
+                  isDark ? "text-[#88C9F2]" : "text-[#2D77A6]"
+                )}
+              >
+                {post.handle}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <span
+              className={cn(
+                "rounded-full px-3 py-1 text-[11px] font-bold tracking-wide uppercase",
+                isDark
+                  ? "bg-[#88C9F2]/20 text-[#88C9F2]"
+                  : "bg-[#88C9F2]/25 text-[#2D77A6]"
+              )}
+            >
+              {post.contextLabel}
+            </span>
+            <span
+              className={cn(
+                "flex size-8 items-center justify-center rounded-lg",
+                isDark
+                  ? "bg-white/10 text-white"
+                  : "bg-[#401F02]/6 text-[#401F02]"
+              )}
+              aria-hidden="true"
+            >
+              <XIcon className="size-4" />
+            </span>
+          </div>
+        </div>
+
+        <blockquote className="mt-5 space-y-3 text-lg leading-relaxed font-medium sm:text-xl">
+          {post.paragraphs.map((paragraph, index) => (
+            <p
+              key={index}
+              className={isDark ? "text-white/95" : "text-[#401F02]"}
+            >
+              {paragraph}
+            </p>
+          ))}
+        </blockquote>
+
+        <figcaption
+          className={cn(
+            "mt-5 flex flex-wrap items-center justify-between gap-3 border-t pt-4 text-xs",
+            isDark
+              ? "border-white/12 text-[#FAF8F5]/70"
+              : "border-[#401F02]/10 text-[#401F02]/60"
+          )}
+        >
+          <span>Posted on X · {post.date}</span>
+          <a
+            href={post.url}
+            target="_blank"
+            rel="noreferrer noopener"
+            className={cn(
+              "inline-flex items-center gap-1.5 font-semibold transition-colors",
+              isDark
+                ? "text-[#88C9F2] hover:text-white"
+                : "text-[#2D77A6] hover:text-[#401F02]"
+            )}
+          >
+            <span>View original post on X</span>
+            <ExternalLink className="size-3.5" />
+          </a>
+        </figcaption>
+      </div>
+    </figure>
   )
 }
 
@@ -105,9 +235,10 @@ function SectionLinksRow({ links }: { links: PresentationLink[] }) {
 
 const categoryIcons: Record<LandscapeCategory["id"], typeof Cpu> = {
   models: Cpu,
-  harnesses: Layers,
+  "computer-use": Monitor,
   tools: Wrench,
   bots: Bot,
+  coding: Code2,
 }
 
 export function OwnersCirclePresentationPage() {
@@ -117,6 +248,10 @@ export function OwnersCirclePresentationPage() {
   const [qrOpen, setQrOpen] = useState(false)
   const [copied, setCopied] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [lightboxState, setLightboxState] = useState<{
+    items: LandscapeScreenshot[]
+    index: number
+  } | null>(null)
 
   // Interactive section states
   const [selectedStage, setSelectedStage] = useState(3)
@@ -184,8 +319,43 @@ export function OwnersCirclePresentationPage() {
           target.isContentEditable)
       if (isEditable) return
 
-      if (event.key === "Escape" && qrOpen) {
-        setQrOpen(false)
+      if (event.key === "Escape") {
+        if (lightboxState) {
+          setLightboxState(null)
+          return
+        }
+        if (qrOpen) {
+          setQrOpen(false)
+          return
+        }
+      }
+
+      if (lightboxState) {
+        if (event.key === "ArrowRight") {
+          event.preventDefault()
+          setLightboxState((prev) =>
+            prev
+              ? {
+                  ...prev,
+                  index: (prev.index + 1) % prev.items.length,
+                }
+              : null
+          )
+          return
+        }
+        if (event.key === "ArrowLeft") {
+          event.preventDefault()
+          setLightboxState((prev) =>
+            prev
+              ? {
+                  ...prev,
+                  index:
+                    (prev.index - 1 + prev.items.length) % prev.items.length,
+                }
+              : null
+          )
+          return
+        }
         return
       }
 
@@ -211,7 +381,7 @@ export function OwnersCirclePresentationPage() {
 
     window.addEventListener("keydown", handleKeyDown)
     return () => window.removeEventListener("keydown", handleKeyDown)
-  }, [viewMode, qrOpen])
+  }, [viewMode, qrOpen, lightboxState])
 
   const jumpToSection = (index: number) => {
     setActiveIndex(index)
@@ -687,6 +857,29 @@ export function OwnersCirclePresentationPage() {
                 </p>
               </div>
 
+              {activeLandscape.comparisonCallout && (
+                <div className="mt-6 rounded-2xl border border-[#2D77A6]/25 bg-[#88C9F2]/12 p-5">
+                  <p className="text-xs font-bold tracking-[0.14em] text-[#2D77A6] uppercase">
+                    {activeLandscape.comparisonCallout.title}
+                  </p>
+                  <div className="mt-3 grid gap-3 md:grid-cols-2">
+                    {activeLandscape.comparisonCallout.points.map((point) => (
+                      <div
+                        key={point.label}
+                        className="rounded-xl bg-white/90 p-4 ring-1 ring-[#401F02]/8"
+                      >
+                        <p className="text-sm font-bold text-[#401F02]">
+                          {point.label}
+                        </p>
+                        <p className="mt-1 text-sm leading-relaxed text-[#401F02]/80">
+                          {point.detail}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {activeLandscape.items.map((item) => (
                   <a
@@ -722,7 +915,71 @@ export function OwnersCirclePresentationPage() {
                   </a>
                 ))}
               </div>
+
+              {activeLandscape.exampleScreenshots && (
+                <div className="mt-8 border-t border-[#401F02]/10 pt-8">
+                  <div className="flex flex-wrap items-end justify-between gap-2">
+                    <div>
+                      <p className="text-xs font-bold tracking-[0.14em] text-[#2D77A6] uppercase">
+                        {activeLandscape.exampleScreenshots.title}
+                      </p>
+                      <p className="mt-1 text-sm text-[#401F02]/75">
+                        {activeLandscape.exampleScreenshots.subtitle}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {activeLandscape.exampleScreenshots.items.map(
+                      (shot, shotIndex) => (
+                        <button
+                          key={shot.name}
+                          type="button"
+                          onClick={() =>
+                            setLightboxState({
+                              items:
+                                activeLandscape.exampleScreenshots?.items ?? [],
+                              index: shotIndex,
+                            })
+                          }
+                          className="group flex flex-col overflow-hidden rounded-2xl border border-[#401F02]/12 bg-[#FAF8F5] text-left transition-all hover:-translate-y-0.5 hover:border-[#2D77A6] hover:bg-white hover:shadow-md"
+                        >
+                          <div className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden border-b border-[#401F02]/10 bg-white p-3">
+                            <img
+                              src={shot.imageUrl}
+                              alt={`${shot.name} connector example`}
+                              loading="lazy"
+                              className="max-h-full max-w-full rounded-lg object-contain transition-transform duration-200 group-hover:scale-[1.02]"
+                            />
+                            <span className="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-lg bg-[#401F02]/80 px-2 py-1 text-[11px] font-semibold text-white opacity-0 shadow-xs transition-opacity group-hover:opacity-100">
+                              <ZoomIn className="size-3" />
+                              <span>Enlarge</span>
+                            </span>
+                          </div>
+                          <div className="flex flex-1 flex-col justify-between p-4">
+                            <div>
+                              <div className="flex items-center justify-between gap-2">
+                                <h4 className="text-sm font-bold text-[#401F02] group-hover:text-[#2D77A6]">
+                                  {shot.name}
+                                </h4>
+                                <span className="rounded-full bg-[#88C9F2]/30 px-2 py-0.5 text-[10px] font-bold text-[#2D77A6]">
+                                  {shot.category}
+                                </span>
+                              </div>
+                              <p className="mt-1.5 text-xs leading-relaxed text-[#401F02]/75">
+                                {shot.caption}
+                              </p>
+                            </div>
+                          </div>
+                        </button>
+                      )
+                    )}
+                  </div>
+                </div>
+              )}
             </div>
+
+            <XPostCard post={featuredXPosts.landscape} tone="light" />
 
             <SectionLinksRow links={presentationSections[2].links} />
             <PresenterNotesBox
@@ -982,6 +1239,8 @@ export function OwnersCirclePresentationPage() {
                 ))}
               </div>
 
+              <XPostCard post={featuredXPosts.future} tone="dark" />
+
               <div className="mt-8 rounded-2xl border border-[#55A603]/50 bg-[#55A603]/18 p-5 sm:p-6">
                 <p className="text-xs font-bold tracking-[0.15em] text-[#88C9F2] uppercase">
                   One Thing to Try Monday Morning
@@ -1197,6 +1456,96 @@ export function OwnersCirclePresentationPage() {
               >
                 Done
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Screenshot Lightbox Modal */}
+      {lightboxState && lightboxState.items[lightboxState.index] && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightboxState.items[lightboxState.index].name}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#401F02]/85 p-4 backdrop-blur-xs sm:p-6"
+          onClick={() => setLightboxState(null)}
+        >
+          <div
+            className="relative flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border-2 border-[#88C9F2]/35 bg-white shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-4 border-b border-[#401F02]/10 px-5 py-3.5 sm:px-6">
+              <div className="flex items-center gap-2.5">
+                <span className="rounded-full bg-[#88C9F2]/30 px-2.5 py-0.5 text-xs font-bold text-[#2D77A6]">
+                  {lightboxState.items[lightboxState.index].category}
+                </span>
+                <h3 className="text-base font-extrabold text-[#401F02] sm:text-lg">
+                  {lightboxState.items[lightboxState.index].name}
+                </h3>
+                <span className="text-xs font-medium text-[#401F02]/55">
+                  ({lightboxState.index + 1} / {lightboxState.items.length})
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setLightboxState(null)}
+                aria-label="Close screenshot preview"
+                className="rounded-lg p-1.5 text-[#401F02]/65 hover:bg-[#88C9F2]/20 hover:text-[#401F02]"
+              >
+                <X className="size-5" />
+              </button>
+            </div>
+
+            <div className="flex flex-1 items-center justify-center overflow-auto bg-[#FAF8F5] p-4 sm:p-6">
+              <img
+                src={lightboxState.items[lightboxState.index].imageUrl}
+                alt={`${lightboxState.items[lightboxState.index].name} connector screenshot`}
+                className="max-h-[68vh] w-auto rounded-xl border border-[#401F02]/10 bg-white shadow-md"
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#401F02]/10 bg-white px-5 py-3.5 sm:px-6">
+              <p className="text-sm text-[#401F02]/80">
+                {lightboxState.items[lightboxState.index].caption}
+              </p>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setLightboxState((prev) =>
+                      prev
+                        ? {
+                            ...prev,
+                            index:
+                              (prev.index - 1 + prev.items.length) %
+                              prev.items.length,
+                          }
+                        : null
+                    )
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#401F02]/20 bg-white px-3 py-1.5 text-xs font-semibold text-[#401F02] hover:border-[#2D77A6]"
+                >
+                  <ArrowLeft className="size-3.5" />
+                  <span>Prev</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setLightboxState((prev) =>
+                      prev
+                        ? {
+                            ...prev,
+                            index: (prev.index + 1) % prev.items.length,
+                          }
+                        : null
+                    )
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#2D77A6] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#24638c]"
+                >
+                  <span>Next</span>
+                  <ArrowRight className="size-3.5" />
+                </button>
+              </div>
             </div>
           </div>
         </div>

@@ -23,11 +23,27 @@ export interface LandscapeItem {
   highlight?: string
 }
 
+export interface LandscapeScreenshot {
+  name: string
+  category: string
+  caption: string
+  imageUrl: string
+}
+
 export interface LandscapeCategory {
-  id: "models" | "harnesses" | "tools" | "bots"
+  id: "models" | "computer-use" | "tools" | "bots" | "coding"
   label: string
   tagline: string
   description: string
+  comparisonCallout?: {
+    title: string
+    points: { label: string; detail: string }[]
+  }
+  exampleScreenshots?: {
+    title: string
+    subtitle: string
+    items: LandscapeScreenshot[]
+  }
   items: LandscapeItem[]
 }
 
@@ -44,6 +60,16 @@ export interface MythReality {
   myth: string
   reality: string
   takeaway: string
+}
+
+export interface FeaturedXPost {
+  authorName: string
+  handle: string
+  initials: string
+  date: string
+  paragraphs: string[]
+  url: string
+  contextLabel: string
 }
 
 export interface PresentationSectionMeta {
@@ -178,39 +204,35 @@ export const landscapeCategories: LandscapeCategory[] = [
     ],
   },
   {
-    id: "harnesses",
-    label: "Harnesses",
-    tagline: "Where models stop talking and start working",
+    id: "computer-use",
+    label: "Computer Use",
+    tagline: "Where AI stops advising and starts operating your workspace",
     description:
-      "A model alone is just a brain in a jar. A harness gives it eyes, hands, memory, and a workspace — turning chat into web research, file editing, and computer use.",
+      "Instead of you copy-pasting between tabs, Computer Use tools take an outcome, operate apps and files across multi-step workflows, and return finished work. OpenAI and Gemini don’t have a comparable product yet, so today’s spotlight is on these three.",
     items: [
       {
-        name: "AI Search & Deep Research",
-        maker: "Perplexity · ChatGPT · Gemini",
-        summary: "Multi-step web research that reads dozens of sources and delivers a cited brief instead of ten blue links.",
-        url: "https://www.perplexity.ai",
-        highlight: "Research in minutes",
-      },
-      {
-        name: "Cowork & Computer Use",
-        maker: "Claude · OpenAI · Microsoft",
-        summary: "Harnesses that read local folders, operate browsers, fill forms, and complete multi-step desktop workflows alongside you.",
-        url: "https://claude.ai/download",
-        highlight: "Hands on the keyboard",
-      },
-      {
-        name: "Microsoft 365 Copilot & Researcher",
+        name: "Microsoft Copilot Cowork",
         maker: "Microsoft",
-        summary: "Harnesses grounded directly in your emails, meetings, spreadsheets, and SharePoint files.",
-        url: "https://www.microsoft.com/en-us/microsoft-365/copilot",
-        highlight: "Grounded in your work",
+        summary:
+          "Plans and executes multi-step tasks grounded in your M365 emails, meetings, files, and calendar—pausing for your approval at key checkpoints.",
+        url: "https://www.microsoft.com/en/copilot/features/cowork",
+        highlight: "Grounded in Microsoft 365",
       },
       {
-        name: "Coding & Builder Harnesses",
-        maker: "GitHub Copilot · Cursor · Claude Code",
-        summary: "Turn plain-English ideas into working internal tools, calculators, and websites — like this presentation.",
-        url: "https://github.com/features/copilot",
-        highlight: "Build software faster",
+        name: "Claude Cowork",
+        maker: "Anthropic",
+        summary:
+          "Works directly with your local folders, documents, and connected apps on desktop to organize, draft, and complete multi-step knowledge work alongside you.",
+        url: "https://claude.ai/download",
+        highlight: "Desktop & local files",
+      },
+      {
+        name: "Perplexity Computer",
+        maker: "Perplexity",
+        summary:
+          "A general-purpose digital worker that operates the same interfaces you do—running long-horizon web and app workflows from research to finished deliverables.",
+        url: "https://www.perplexity.ai/products/computer",
+        highlight: "Long-running web & app workflows",
       },
     ],
   },
@@ -243,34 +265,146 @@ export const landscapeCategories: LandscapeCategory[] = [
         highlight: "Repeatable playbooks",
       },
     ],
+    exampleScreenshots: {
+      title: "Example Business Connectors & Plugins",
+      subtitle:
+        "Real connectors small businesses can plug directly into AI today — click any screenshot to enlarge it on screen.",
+      items: [
+        {
+          name: "Gmail",
+          category: "Email & Comms",
+          caption: "Search threads, draft replies, and surface urgent messages without manual copy-paste.",
+          imageUrl: "https://caseyfielessa.blob.core.windows.net/general/gmail.png",
+        },
+        {
+          name: "Microsoft 365",
+          category: "Productivity Suite",
+          caption: "Connect Outlook, Teams, SharePoint, Word, and Excel directly into your AI workflows.",
+          imageUrl: "https://caseyfielessa.blob.core.windows.net/general/m365.png",
+        },
+        {
+          name: "QuickBooks",
+          category: "Accounting & Finance",
+          caption: "Pull invoices, expenses, and financial snapshots for fast plain-English pulse checks.",
+          imageUrl: "https://caseyfielessa.blob.core.windows.net/general/quickbooks.png",
+        },
+        {
+          name: "LegalZoom",
+          category: "Legal & Compliance",
+          caption: "Streamline business filings, legal templates, and compliance workflows.",
+          imageUrl: "https://caseyfielessa.blob.core.windows.net/general/legalzoom.png",
+        },
+        {
+          name: "WordPress",
+          category: "Website & Content",
+          caption: "Draft, update, and publish posts or site updates directly from your assistant.",
+          imageUrl: "https://caseyfielessa.blob.core.windows.net/general/wordpress.png",
+        },
+      ],
+    },
   },
   {
     id: "bots",
     label: "Bot & Agent Platforms",
-    tagline: "Always-on digital teammates",
+    tagline: "Always-on proactive teammates",
     description:
-      "The newest wave moves beyond interactive chat to scheduled, event-driven, and messaging-native bots that run in the background and report back when something matters.",
+      "The newest wave moves beyond interactive chat and one-off computer sessions to persistent, always-on agents with their own cloud environments that keep working after you close the window.",
+    comparisonCallout: {
+      title: "How Bot Platforms Are Different",
+      points: [
+        {
+          label: "vs. Traditional Chat",
+          detail:
+            "Chat waits for your prompt and goes idle when you close the tab. Bot platforms stay always-on in the background, track ongoing projects, and proactively message you first.",
+        },
+        {
+          label: "vs. Computer Use",
+          detail:
+            "Computer Use focuses on executing a defined multi-step task inside your workspace. Bot platforms act as persistent, messaging-native teammates (via Slack, SMS, WhatsApp, or mobile) with their own cloud computer—checking in only when your approval or judgment is needed.",
+        },
+      ],
+    },
     items: [
       {
-        name: "Personal & Messaging Bot Platforms",
-        maker: "OpenClaw & Emerging Agent Runtimes",
-        summary: "Always-on personal assistants reachable via chat/SMS that watch tasks, run tools, and proactively ping you.",
-        url: "https://openclaw.ai",
-        highlight: "Proactive check-ins",
+        name: "Grok Bot",
+        maker: "xAI",
+        summary:
+          "Always-on Grok-backed agents assigned to focused ongoing briefs, with a live cloud computer you can watch and take control of anytime.",
+        url: "https://grok.com",
+        highlight: "Focused ongoing briefs",
       },
       {
-        name: "Microsoft Copilot Studio",
-        maker: "Microsoft",
-        summary: "Build custom business agents with triggers, approvals, and connectors across Teams, web, and M365.",
-        url: "https://www.microsoft.com/en-us/microsoft-copilot/microsoft-copilot-studio",
-        highlight: "Enterprise & SMB agents",
+        name: "OpenAI Dots",
+        maker: "OpenAI",
+        summary:
+          "Proactive always-on assistants inside ChatGPT that work across your connected apps and can be reached in ChatGPT, Slack, voice, or text.",
+        url: "https://chatgpt.com/dots",
+        highlight: "Reachable in Slack & text",
       },
       {
-        name: "Workflow Automation + AI",
-        maker: "n8n · Make · Zapier",
-        summary: "Connect webhooks, email, forms, and AI steps to automate lead triage, invoicing, and daily briefings.",
-        url: "https://n8n.io",
-        highlight: "Event-driven ops",
+        name: "Claude Duet",
+        maker: "Anthropic",
+        summary:
+          "An always-on agent with its own cloud computer and ongoing voice/text thread—proactively sending morning briefs and asking before sensitive actions.",
+        url: "https://claude.ai",
+        highlight: "Proactive ongoing thread",
+      },
+      {
+        name: "Meta Muse",
+        maker: "Meta",
+        summary:
+          "An approachable always-on personal and small-business agent accessible via the Muse app, web, or WhatsApp, running in a dedicated secure VM.",
+        url: "https://muse.ai",
+        highlight: "Built for everyday & SMB use",
+      },
+    ],
+  },
+  {
+    id: "coding",
+    label: "Coding Harnesses",
+    tagline: "Building software & internal tools in plain English",
+    description:
+      "Agentic coding harnesses plan, write, test, and ship real software across editors, terminals, and browsers—making custom internal tools and websites (like this presentation) accessible in hours instead of months.",
+    items: [
+      {
+        name: "GitHub Copilot",
+        maker: "GitHub / Microsoft",
+        summary:
+          "End-to-end coding agent and IDE/CLI partner integrated with GitHub repositories, pull requests, and enterprise workflows.",
+        url: "https://github.com/features/copilot",
+        highlight: "GitHub-native",
+      },
+      {
+        name: "Claude Code",
+        maker: "Anthropic",
+        summary:
+          "Agentic coding harness in your terminal, IDE, and desktop that reads entire codebases, runs commands, and ships multi-file changes.",
+        url: "https://claude.com/docs",
+        highlight: "Deep codebase reasoning",
+      },
+      {
+        name: "OpenAI Codex",
+        maker: "OpenAI",
+        summary:
+          "Cloud and local software engineering agent that tackles features, bug fixes, and PRs in parallel sandboxed environments.",
+        url: "https://openai.com/codex",
+        highlight: "Parallel cloud engineering",
+      },
+      {
+        name: "Google Antigravity",
+        maker: "Google",
+        summary:
+          "Google’s agent-first development platform where autonomous agents plan, execute, and verify tasks across editor, terminal, and browser.",
+        url: "https://antigravity.google",
+        highlight: "Agent-first platform",
+      },
+      {
+        name: "Grok Build",
+        maker: "xAI",
+        summary:
+          "xAI’s terminal and agentic coding harness supporting plan mode, parallel subagents, MCP servers, skills, and repo rules.",
+        url: "https://x.ai/build",
+        highlight: "Subagents & MCP native",
       },
     ],
   },
@@ -404,6 +538,32 @@ export const wonderPillars = [
   },
 ]
 
+export const featuredXPosts: Record<"landscape" | "future", FeaturedXPost> = {
+  landscape: {
+    authorName: "Peter H. Diamandis, MD",
+    handle: "@PeterDiamandis",
+    initials: "PD",
+    date: "September 29, 2026",
+    paragraphs: [
+      "I'll say it again, the opportunity in AI is NOT to remove all humans from every job, process, or even skill.",
+      "The goal is to remove the FRICTION that is keeping us from doing our most meaningful work across an array of areas that we could not do before.",
+    ],
+    url: "https://x.com/PeterDiamandis/status/2104936898254733764",
+    contextLabel: "Removing Friction",
+  },
+  future: {
+    authorName: "roon",
+    handle: "@tszzl",
+    initials: "R",
+    date: "October 24, 2026",
+    paragraphs: [
+      "there will be within the next few years stunning advances in biology. there will whole new ways to think about what biological study even means. i would be only mildly surprised if there were near term solutions to problems like cancer, neurodegenerative disease, etc",
+    ],
+    url: "https://x.com/tszzl/status/2113817995281940830",
+    contextLabel: "What’s Becoming Possible",
+  },
+}
+
 export const presentationSections: PresentationSectionMeta[] = [
   {
     id: "overview",
@@ -434,6 +594,24 @@ export const presentationSections: PresentationSectionMeta[] = [
         label: "Microsoft Copilot",
         url: "https://copilot.microsoft.com",
         description: "AI across web & Microsoft 365",
+        tag: "Model",
+      },
+      {
+        label: "Grok",
+        url: "https://grok.com",
+        description: "xAI’s real-time assistant",
+        tag: "Model",
+      },
+      {
+        label: "Perplexity",
+        url: "https://www.perplexity.ai",
+        description: "Citation-first AI search & Computer",
+        tag: "Search",
+      },
+      {
+        label: "Gemini",
+        url: "https://gemini.google.com",
+        description: "Google’s AI assistant & Workspace integration",
         tag: "Model",
       },
     ],
@@ -471,52 +649,59 @@ export const presentationSections: PresentationSectionMeta[] = [
     id: "landscape",
     navLabel: "AI Landscape",
     eyebrow: "02 · Where AI Is Right Now",
-    title: "Models, Harnesses, Tools & Bot Platforms",
+    title: "Models, Computer Use, Tools, Bot Platforms & Coding Harnesses",
     subtitle:
-      "The AI ecosystem makes a lot more sense once you separate the brain (model), the body (harness), the hands (tools/connectors), and the always-on agents (bot platforms).",
+      "The AI ecosystem clicks into focus once you separate the models, computer-use workspaces, connectors/skills, always-on bot platforms, and coding harnesses.",
     talkingPoints: [
-      "Use the 4 tabs to walk through the stack cleanly without overwhelming the room.",
-      "Models: Gemini, Grok, Claude, ChatGPT, Copilot — they’re all strong; the differences are flavor, ecosystem, and workflow fit.",
-      "Harnesses: this is where the biggest jump happened recently — AI search, deep research, cowork, and computer use.",
-      "Tools: plugins, connectors (MCP), and reusable skills turn one-off chats into repeatable business workflows.",
-      "Bot platforms: highlight the newest wave of always-on personal and business bots that proactively act and report back.",
+      "Use the 5 tabs to walk through the stack cleanly without overwhelming the room.",
+      "Frontier Models: ChatGPT, Claude, Gemini, Grok, Copilot — all strong; pick based on ecosystem and workflow fit.",
+      "Computer Use: focus on Microsoft Copilot Cowork, Claude Cowork, and Perplexity Computer (note that OpenAI and Gemini don’t have a comparable product yet).",
+      "Tools, Connectors & Skills: MCP, workspace connectors, and reusable skills turn one-off chats into repeatable business workflows.",
+      "Bot & Agent Platforms (Grok Bot, OpenAI Dots, Claude Duet, Meta Muse): emphasize how they differ from traditional chat (always-on, proactive) AND from computer use (persistent messaging-native teammates with their own cloud environment).",
+      "Coding Harnesses (GitHub Copilot, Claude Code, OpenAI Codex, Google Antigravity, Grok Build): show how plain English now builds real internal tools and websites—like this very presentation.",
     ],
     links: [
       {
-        label: "ChatGPT",
-        url: "https://chatgpt.com",
-        description: "OpenAI",
-        tag: "Model",
+        label: "Microsoft Copilot Cowork",
+        url: "https://www.microsoft.com/en/copilot/features/cowork",
+        description: "Multi-step M365 task execution",
+        tag: "Computer Use",
       },
       {
-        label: "Claude",
-        url: "https://claude.ai",
-        description: "Anthropic",
-        tag: "Model",
+        label: "Perplexity Computer",
+        url: "https://www.perplexity.ai/products/computer",
+        description: "Digital worker across web & apps",
+        tag: "Computer Use",
       },
       {
-        label: "Gemini",
-        url: "https://gemini.google.com",
-        description: "Google",
-        tag: "Model",
+        label: "OpenAI Dots",
+        url: "https://chatgpt.com/dots",
+        description: "Always-on proactive assistant",
+        tag: "Bot Platform",
       },
       {
-        label: "Grok",
-        url: "https://grok.com",
-        description: "xAI",
-        tag: "Model",
+        label: "Meta Muse",
+        url: "https://muse.ai",
+        description: "Personal & small-business always-on agent",
+        tag: "Bot Platform",
       },
       {
-        label: "Model Context Protocol (MCP)",
-        url: "https://modelcontextprotocol.io",
-        description: "Open standard for connecting AI to tools and data",
-        tag: "Tools",
+        label: "GitHub Copilot",
+        url: "https://github.com/features/copilot",
+        description: "Agentic coding harness",
+        tag: "Coding",
       },
       {
-        label: "Perplexity",
-        url: "https://www.perplexity.ai",
-        description: "Citation-first AI search & deep research",
-        tag: "Harness",
+        label: "Google Antigravity",
+        url: "https://antigravity.google",
+        description: "Agent-first development platform",
+        tag: "Coding",
+      },
+      {
+        label: "Grok Build",
+        url: "https://x.ai/build",
+        description: "xAI’s agentic coding harness",
+        tag: "Coding",
       },
     ],
   },

@@ -108,7 +108,7 @@ export const presentationConfig = {
    * and set `src` here to replace the centered placeholder at the top of the presentation.
    */
   heroImage: {
-    src: null as string | null,
+    src: "https://caseyfielessa.blob.core.windows.net/general/computer_future.jpg" as string | null,
     alt: "Applying Today’s AI — Presentation Visual",
     placeholderTitle: "Opening Visual Placeholder",
     placeholderHint:
